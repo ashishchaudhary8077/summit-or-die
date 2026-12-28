@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Climb 35 real-world peaks in a fictional survival campaign, from Mount Takao to Mount Everest.">
+<meta name="color-scheme" content="dark">
+<title>Summit or Die</title>
+  <script type="module" crossorigin src="./assets/index-C9WTh-_O.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-KdptNN6E.css">
+</head>
+<body>
+<main id="game" aria-label="Summit or Die">
+<div id="world" aria-label="3D mountain expedition"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div id="storm" aria-hidden="true"></div>
+<div id="loading" class="overlay"><div class="panel"><div class="eyebrow">NORTH FACE EXPEDITION</div><h2>Preparing the mountain</h2><p id="loadingText">Building terrain and base camp…</p></div></div>
+<section id="titleScreen" class="overlay title-screen hidden">
+<div class="title-content"><div class="eyebrow"><span class="signal"></span> NORTH FACE EXPEDITION</div>
+<div class="brand">SUMMIT<span>OR DIE</span></div>
+<p class="tagline" id="themeName">Cedar Sunrise</p><p class="intro">Climb 35 mountains using real-world-inspired gear. Summit and return safely to unlock the next peak.</p>
+<div class="selected-peak"><div><span id="selectedLevel">LEVEL 01 / 35</span><strong id="selectedPeak">Mount Takao</strong><small id="selectedInfo">Japan · 599 m · Difficulty 1/10</small></div><button id="openMountains" type="button" aria-label="Choose mountain">PEAK LIST</button></div>
+<button class="primary" id="play" type="button">START EXPEDITION <span>→</span></button>
+<div class="title-controls" id="titleControls"><b>WASD</b> Move &nbsp; · &nbsp; <b>Drag</b> Look &nbsp; · &nbsp; <b>Shift</b> Sprint &nbsp; · &nbsp; <b>Space</b> Ice grip</div>
+<div class="record" id="titleRecord"></div></div>
+<div class="mountain-label"><span class="tiny" id="mountainLabel">EXPEDITION 01</span><b id="mountainName">MOUNT TAKAO</b><span id="mountainHeight">599 M · RETURN ROUTE</span></div>
+</section>
+<section id="hud" class="hidden" aria-label="Expedition status">
+<div class="hud-left"><div class="top-left"><div class="game-mark" id="hudPeak">01 · MOUNT TAKAO</div><div class="zone"><span id="zoneNumber">01</span><div><b id="zone">BASE CAMP</b><small id="weather">CLEAR SKIES</small></div></div></div>
+<div class="mission"><div class="eyebrow" id="missionLabel">ASCENT</div><b id="objective">Reach Camp I</b><small id="distance">0 m to next marker</small><div class="route-track"><div id="routeFill"></div><i style="left:16.2%"></i><i style="left:33.5%"></i><i style="left:50%"></i><i style="left:66.5%"></i><i style="left:83.8%"></i></div></div>
+<div class="gear"><div class="gear-top"><span>VITALS</span><span id="campStatus">READY</span></div><button id="oxygenControl" type="button" class="oxygen-control hidden" aria-pressed="true" title="O · Toggle supplementary oxygen">O2: ON</button>
+<div class="meter oxygen"><div><span id="oxygenLabel">OXYGEN</span><b id="oxygenNum">100%</b></div><div class="bar"><i id="oxygenBar"></i></div></div>
+<div class="meter stamina"><div><span>STAMINA</span><b id="staminaNum">100%</b></div><div class="bar"><i id="staminaBar"></i></div></div>
+<div class="meter health"><div><span>HEALTH</span><b id="healthNum">100%</b></div><div class="bar"><i id="healthBar"></i></div></div></div>
+<div id="alert" class="alert hidden" role="status"></div>
+</div>
+<div class="hud-right"><div class="top-right"><div class="alt-label">ALTITUDE</div><div class="altitude"><span id="altitude">3,240</span><small> M</small></div><div class="clock" id="time">00:00</div><div class="actions"><button id="mute" aria-label="Mute sound" title="Mute sound" type="button">SOUND ON</button><button id="pause" aria-label="Pause" title="Pause" type="button">II</button></div></div>
+<div class="bottom-right"><div class="compass"><div id="bearing">N</div><span id="directionArrow">↑</span></div><button id="rest" class="rest hidden" type="button">E · REST AT CAMP</button><div class="route-state" id="routeState">↑ ASCENDING</div></div>
+<div id="surfaceInfo" class="surface-info"><span id="surfaceLabel">TRAIL / RIDGE</span><strong id="slopeLabel">0°</strong></div>
+<div id="hint" class="hint"><b>WASD</b> move <span>·</span> <b>DRAG</b> look <span>·</span> <b>SHIFT</b> sprint<br>Follow the orange trail markers. Rest at camps.</div>
+</div>
+<div class="gear-dock" id="gearDock">
+<button id="gearQuick" type="button" class="quick-gear hidden">USE ROPE</button>
+<button id="gearToggle" type="button" aria-expanded="false" aria-controls="climbKit" class="gear-toggle"><span>GEAR</span><b id="equippedLabel">POLES</b><span class="kit-chevron">⌃</span></button>
+<div id="climbKit" class="climb-kit hidden" role="group" aria-label="Climbing equipment">
+<button type="button" id="gear-poles" aria-label="Equip trekking poles" title="1 · Trekking poles" aria-pressed="true"><span class="gear-key">1</span><span class="gear-symbol">╱╱</span><b>POLES</b></button>
+<button type="button" id="gear-hands" aria-label="Equip helmet and gloves" title="2 · Helmet and climbing gloves" aria-pressed="false"><span class="gear-key">2</span><span class="gear-symbol">✊</span><b>SCRAMBLE</b></button>
+<button type="button" id="gear-crampons" aria-label="Equip crampons" title="3 · Crampons" aria-pressed="false"><span class="gear-key">3</span><span class="gear-symbol">⌄⌄⌄</span><b>CRAMPONS</b></button>
+<button type="button" id="gear-axes" aria-label="Equip ice axes and crampons" title="4 · Ice axes and crampons" aria-pressed="false"><span class="gear-key">4</span><span class="gear-symbol">⚒</span><b>ICE AXES</b></button>
+<button type="button" id="gear-rope" aria-label="Equip fixed rope kit" title="5 · Harness and ascender/descender" aria-pressed="false"><span class="gear-key">5</span><span class="gear-symbol">◎</span><b>ROPE</b></button>
+</div>
+</div>
+<div id="touchControls" class="touch-controls hidden" aria-label="Touch controls">
+<div id="joystick" class="joystick" role="group" aria-label="Movement joystick"><div class="joy-arrow">▲</div><div id="joyKnob" class="joy-knob"></div><span>MOVE</span></div>
+<div class="touch-actions"><button id="touchSprint" type="button" aria-pressed="false">SPRINT</button><button id="touchGrip" type="button" aria-pressed="false">CLIMB</button></div>
+</div>
+</section>
+<section id="levelScreen" class="overlay modal hidden" role="dialog" aria-modal="true" aria-label="Choose mountain"><div class="level-panel">
+<div class="level-header"><div><div class="eyebrow">GLOBAL CAMPAIGN</div><h2>Choose your summit</h2><p id="campaignCount">0 of 35 returned safely</p></div><button id="closeMountains" type="button" aria-label="Close mountain list">✕</button></div>
+<div class="campaign-track"><i id="campaignFill"></i></div><div class="level-list" id="levelList"></div><div class="level-footer">Unlock the next peak by reaching the summit and returning alive. Elevations are real; routes and gear controls are fictional gameplay, not climbing instruction.</div>
+</div></section>
+<section id="summitScreen" class="summit-screen hidden" aria-label="Summit reached">
+<div class="summit-intro"><div class="summit-kicker">SUMMIT REACHED</div><h2 id="summitPeak">Mount Takao</h2><div class="summit-height" id="summitHeight">599 m</div></div>
+<div class="summit-bottom"><div><b id="summitTheme">Cedar Sunrise</b><p id="summitVista">Take a breath and enjoy the view.</p><small>Supplies and expedition timer are paused while you admire the scenery. Drag to look around.</small></div><button id="beginDescent" class="primary" type="button">BEGIN DESCENT <span>↓</span></button></div>
+</section>
+<section id="pauseScreen" class="overlay modal hidden"><div class="panel"><div class="eyebrow">EXPEDITION SUSPENDED</div><h2>Take a breath.</h2><p>Your expedition is paused.</p><button class="primary" id="resume">RESUME <span>→</span></button><button class="secondary" id="restart">RESTART EXPEDITION</button><button class="secondary" id="quit">RETURN TO TITLE</button></div></section>
+<section id="endScreen" class="overlay modal hidden"><div class="panel"><div class="eyebrow" id="endLabel">EXPEDITION REPORT</div><h2 id="endTitle">The mountain wins.</h2><p id="endMessage"></p><div class="results"><div><small>MAX ALTITUDE</small><b id="endAltitude">—</b></div><div><small>TIME</small><b id="endTime">—</b></div></div><button class="primary" id="retry">TRY AGAIN <span>→</span></button><button class="secondary" id="endQuit">MOUNTAIN MENU</button></div></section>
+<section id="rotateScreen" class="rotate-screen hidden" role="status" aria-live="polite"><div class="rotate-card"><div class="rotate-device" aria-hidden="true"><span></span></div><h2>Rotate to landscape</h2><p>Turn your phone sideways or widen your browser window to continue.</p></div></section>
+</main>
+</body></html>
